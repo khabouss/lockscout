@@ -1,0 +1,57 @@
+{
+  "name": "lockdiff",
+  "version": "0.1.0",
+  "description": "See what a package-lock.json change really brings in: new install scripts, versions published hours ago, lost provenance, brand-new packages. Zero dependencies.",
+  "keywords": [
+    "npm",
+    "package-lock",
+    "lockfile",
+    "supply-chain",
+    "security",
+    "dependencies",
+    "audit",
+    "provenance",
+    "install-scripts",
+    "dependabot"
+  ],
+  "author": "Taha Khabouss <tahakhabouss@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khabouss/lockdiff.git"
+  },
+  "homepage": "https://github.com/khabouss/lockdiff#readme",
+  "bugs": {
+    "url": "https://github.com/khabouss/lockdiff/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "lockdiff": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^7.1.2"
+  }
+}

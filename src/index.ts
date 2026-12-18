@@ -1,0 +1,5 @@
+export { parseLockfile, diffLockfiles, compareVersions, bumpOf } from './lockfile.js'
+export type { Installed, Lockfile, PackageChange, ChangeKind, Bump } from './lockfile.js'
+export { checkChanges } from './registry.js'
+export type { Finding, Flag, Severity, CheckOptions } from './registry.js'
+export { formatText, formatMarkdown, summary } from './report.js'
