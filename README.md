@@ -37,7 +37,7 @@ npx lockdiff origin/main      # in CI, on a pull request
 | Flag | Why it matters |
 | --- | --- |
 | **New install script** | A version starts running `preinstall`/`install`/`postinstall` (or a node-gyp build), or an added package has one. This is the most common way malicious packages run code. Packages that always had one, like esbuild, aren't flagged. |
-| **Very new version** | Published less than 3 days ago (`--min-age`). Most malicious releases are caught and pulled within days, so waiting a few days avoids most of them. |
+| **Very new version** | Published less than 3 days ago (`--min-age`). Malicious releases are often caught and pulled within hours or days, so a short wait avoids many of them. |
 | **Brand-new package** | An added dependency first published less than 30 days ago (`--new-package-days`). |
 | **Provenance lost** | The previous version had a signed provenance record showing which repo and CI run built it. The new one doesn't. |
 | **CI → person** | The previous version came from trusted publishing in CI, but the new one came from someone's personal account. That's how stolen tokens get used. Ordinary maintainers taking turns isn't flagged. |
