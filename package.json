@@ -1,6 +1,6 @@
 {
   "name": "lockscout",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See what a package-lock.json change really brings in: new install scripts, versions published hours ago, lost provenance, brand-new packages. Zero dependencies.",
   "keywords": [
     "npm",

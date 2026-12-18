@@ -8,6 +8,10 @@ where supply-chain attacks hide: a new transitive dependency, an install
 script that wasn't there before, a version published an hour ago from a
 stolen account. lockscout reads that diff for you:
 
+![lockscout run on a real dependency update: one package flagged for its install script, new packages listed, routine updates counted](https://raw.githubusercontent.com/khabouss/lockscout/main/docs/demo.gif)
+
+Here's the same output as text:
+
 ```
 $ npx lockscout
 lockscout HEAD → working tree · 28 changed, 8 added, 4 removed · 1 flagged
