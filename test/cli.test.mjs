@@ -10,7 +10,7 @@ const lockText = (pkgs) => JSON.stringify({ lockfileVersion: 3, packages: { '': 
 const run = (cwd, ...args) => spawnSync(process.execPath, [CLI, '--offline', ...args], { cwd, encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: join(cwd, 'summary.md') } })
 
 function repo() {
-  const dir = mkdtempSync(join(tmpdir(), 'lockdiff-'))
+  const dir = mkdtempSync(join(tmpdir(), 'lockscout-'))
   const git = (...a) => execFileSync('git', a, { cwd: dir })
   git('init', '-q')
   git('config', 'user.email', 't@example.com')

@@ -1,5 +1,5 @@
 {
-  "name": "lockdiff",
+  "name": "lockscout",
   "version": "0.1.0",
   "description": "See what a package-lock.json change really brings in: new install scripts, versions published hours ago, lost provenance, brand-new packages. Zero dependencies.",
   "keywords": [
@@ -18,11 +18,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/khabouss/lockdiff.git"
+    "url": "git+https://github.com/khabouss/lockscout.git"
   },
-  "homepage": "https://github.com/khabouss/lockdiff#readme",
+  "homepage": "https://github.com/khabouss/lockscout#readme",
   "bugs": {
-    "url": "https://github.com/khabouss/lockdiff/issues"
+    "url": "https://github.com/khabouss/lockscout/issues"
   },
   "type": "module",
   "engines": {
@@ -37,7 +37,7 @@
   },
   "types": "./dist/index.d.ts",
   "bin": {
-    "lockdiff": "dist/cli.js"
+    "lockscout": "dist/cli.js"
   },
   "files": [
     "dist",

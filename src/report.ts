@@ -26,7 +26,7 @@ export function summary(findings: Finding[]): string {
 
 /** Terminal report: flagged packages first, each with its reasons. */
 export function formatText(findings: Finding[], { title, all = false }: { title: string; all?: boolean }): string {
-  const lines = [`lockdiff ${title} · ${summary(findings)}`]
+  const lines = [`lockscout ${title} · ${summary(findings)}`]
   const shown = order(findings).filter((f) => all || hasWarning(f) || f.change.kind === 'added')
   const rows: Array<{ name: string; f: Finding; notes: string[] }> = []
   for (const f of shown) {
@@ -60,7 +60,7 @@ function cell(text: string) {
 /** Markdown for a PR comment or a GitHub job summary. */
 export function formatMarkdown(findings: Finding[], { title }: { title: string }): string {
   const flagged = order(findings).filter(hasWarning)
-  const lines = [`### lockdiff ${cell(title)}`, '', summary(findings), '']
+  const lines = [`### lockscout ${cell(title)}`, '', summary(findings), '']
   if (flagged.length) {
     lines.push("| Package | Change | Why it's flagged |", '| --- | --- | --- |')
     for (const f of flagged) {

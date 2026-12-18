@@ -1,4 +1,4 @@
-# lockdiff
+# lockscout
 
 **See what a dependency update really brings in, before it runs.**
 
@@ -6,11 +6,11 @@ A Dependabot PR says "bump axios from 1.12.0 to 1.22.0". The
 `package-lock.json` diff underneath is 400 lines nobody reads, and that's
 where supply-chain attacks hide: a new transitive dependency, an install
 script that wasn't there before, a version published an hour ago from a
-stolen account. lockdiff reads that diff for you:
+stolen account. lockscout reads that diff for you:
 
 ```
-$ npx lockdiff
-lockdiff HEAD → working tree · 28 changed, 8 added, 4 removed · 1 flagged
+$ npx lockscout
+lockscout HEAD → working tree · 28 changed, 8 added, 4 removed · 1 flagged
 
   ⚠ bcrypt                      added 6.0.0  · runs "install: node-gyp-build" at install
     @esbuild/openharmony-arm64  added 0.28.2
@@ -28,8 +28,8 @@ That's real output, from upgrading axios, esbuild and React and adding bcrypt
 in a test project. It took 1.4 s.
 
 ```bash
-npx lockdiff                  # before you commit an npm update
-npx lockdiff origin/main      # in CI, on a pull request
+npx lockscout                  # before you commit an npm update
+npx lockscout origin/main      # in CI, on a pull request
 ```
 
 ## What it flags
@@ -54,13 +54,13 @@ whole scopes like `@esbuild/*` collapsed into one line.
 ```yaml
 on: pull_request
 jobs:
-  lockdiff:
+  lockscout:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: npx lockdiff@0 origin/${{ github.base_ref }}
+      - run: npx lockscout@0 origin/${{ github.base_ref }}
 ```
 
 It exits 1 when anything is flagged, so the check fails and someone looks.
@@ -75,7 +75,7 @@ ones that take automated dependency PRs.
 
 **Not a fit, or not yet:**
 
-- **It doesn't read code.** lockdiff flags the *signals* that tend to come
+- **It doesn't read code.** lockscout flags the *signals* that tend to come
   with attacks. It doesn't analyze what a package does. A malicious release
   with no install script, from the usual CI publisher, published a week
   ago, will pass. Tools like Socket inspect package contents and do far
@@ -98,7 +98,7 @@ ones that take automated dependency PRs.
 ## Options
 
 ```
-lockdiff [base] [head]    git refs or lockfile paths (default: HEAD vs. the file on disk)
+lockscout [base] [head]    git refs or lockfile paths (default: HEAD vs. the file on disk)
   --lockfile <path>        lockfile to read from git refs (default: package-lock.json)
   --min-age <days>         flag versions newer than this (default: 3)
   --new-package-days <n>   flag added packages younger than this (default: 30)
@@ -113,7 +113,7 @@ lockdiff [base] [head]    git refs or lockfile paths (default: HEAD vs. the file
 ## From code
 
 ```js
-import { parseLockfile, diffLockfiles, checkChanges } from 'lockdiff'
+import { parseLockfile, diffLockfiles, checkChanges } from 'lockscout'
 
 const changes = diffLockfiles(parseLockfile(before), parseLockfile(after))
 for (const f of await checkChanges(changes, { minAgeDays: 7 })) {

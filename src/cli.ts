@@ -6,10 +6,10 @@ import { parseLockfile, diffLockfiles, type Lockfile } from './lockfile.js'
 import { checkChanges } from './registry.js'
 import { formatMarkdown, formatText } from './report.js'
 
-const HELP = `lockdiff: what a package-lock.json change actually brings in
+const HELP = `lockscout: what a package-lock.json change actually brings in
 
 Usage
-  lockdiff [base] [head] [options]
+  lockscout [base] [head] [options]
 
   base, head   A git ref (main, origin/main, HEAD~1) or a lockfile path.
                Default: HEAD against the lockfile on disk, i.e. what you
@@ -31,9 +31,9 @@ Exit code 1 when something is flagged (unless --fail-on never), 2 on errors.
 In GitHub Actions the report is also added to the job summary.
 
 Examples
-  lockdiff                       # before committing an npm update
-  lockdiff origin/main           # in CI, on a pull request
-  lockdiff old.json new.json     # two files`
+  lockscout                       # before committing an npm update
+  lockscout origin/main           # in CI, on a pull request
+  lockscout old.json new.json     # two files`
 
 async function isFile(path: string) {
   try {
@@ -132,7 +132,7 @@ main().then(
     process.exitCode = code
   },
   (err) => {
-    console.error(`lockdiff: ${(err as Error).message}`)
+    console.error(`lockscout: ${(err as Error).message}`)
     process.exitCode = 2
   },
 )
